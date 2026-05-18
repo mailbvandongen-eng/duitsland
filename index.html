@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GrensDeal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigatie">
+        <div class="brand">
+          <div class="brand-mark">GD</div>
+          <div>
+            <p>GrensDeal</p>
+            <span>Duitse deal radar</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Hoofdmenu">
+          <button class="nav-item active" type="button" data-view="dashboard">Overzicht</button>
+          <button class="nav-item" type="button" data-view="watchlist">Watchlist</button>
+          <button class="nav-item" type="button" data-view="route">Ritwaarde</button>
+        </nav>
+
+        <section class="profile-panel" aria-label="Locatieprofiel">
+          <label for="citySelect">Grensstad</label>
+          <select id="citySelect">
+            <option value="kleve">Kleve</option>
+            <option value="emmerich">Emmerich</option>
+            <option value="goch">Goch</option>
+            <option value="gronau">Gronau</option>
+            <option value="aachen">Aachen</option>
+          </select>
+          <label for="budgetInput">Max ritkosten</label>
+          <div class="money-input">
+            <span>€</span>
+            <input id="budgetInput" type="number" min="0" step="1" value="14" />
+          </div>
+        </section>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Deze week</p>
+            <h1>Deals die de grensrit waard maken</h1>
+          </div>
+          <div class="search-wrap">
+            <label class="sr-only" for="searchInput">Zoek aanbieding</label>
+            <input id="searchInput" type="search" placeholder="Zoek bier, cola, wasmiddel..." />
+          </div>
+        </header>
+
+        <section class="metric-row" aria-label="Samenvatting">
+          <article class="metric">
+            <span>Netto voordeel</span>
+            <strong id="netSavings">€0,00</strong>
+          </article>
+          <article class="metric">
+            <span>Beste winkel</span>
+            <strong id="bestStore">-</strong>
+          </article>
+          <article class="metric">
+            <span>Watchlist hits</span>
+            <strong id="watchHits">0</strong>
+          </article>
+        </section>
+
+        <section class="toolbar" aria-label="Filters">
+          <div class="segmented" id="categoryFilters"></div>
+          <div class="segmented compact" id="storeFilters"></div>
+        </section>
+
+        <section class="view active" id="dashboardView" aria-label="Aanbiedingen">
+          <div class="section-heading">
+            <h2>Topdeals</h2>
+            <span id="dealCount">0 gevonden</span>
+          </div>
+          <div class="deal-grid" id="dealGrid"></div>
+        </section>
+
+        <section class="view" id="watchlistView" aria-label="Watchlist">
+          <div class="section-heading">
+            <h2>Jouw triggers</h2>
+            <span>Prijsalarmen voor voorraadproducten</span>
+          </div>
+          <div class="watchlist-layout">
+            <form class="watch-form" id="watchForm">
+              <label for="watchInput">Product of categorie</label>
+              <div>
+                <input id="watchInput" type="text" placeholder="Bijv. Bitburger, cola, luiers" />
+                <button type="submit">Toevoegen</button>
+              </div>
+            </form>
+            <div class="watch-tags" id="watchTags"></div>
+          </div>
+          <div class="deal-grid" id="watchGrid"></div>
+        </section>
+
+        <section class="view" id="routeView" aria-label="Ritwaarde">
+          <div class="route-board">
+            <div>
+              <p class="eyebrow">Grensrit waard?</p>
+              <h2 id="routeTitle">Kies deals voor je rit</h2>
+              <p id="routeCopy">Voeg aanbiedingen toe aan je lijst en zie of de besparing de ritkosten verslaat.</p>
+            </div>
+            <div class="route-score">
+              <span>Netto</span>
+              <strong id="routeNet">€0,00</strong>
+            </div>
+          </div>
+          <div class="trip-list" id="tripList"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
