@@ -9,7 +9,7 @@ const deals = [
     normal: 15.49,
     unit: "€1,00/L excl. statiegeld",
     valid: "t/m zaterdag",
-    tags: ["bier", "bitburger", "krat"],
+    tags: ["bier", "bitburger", "pils", "krat"],
     art: ["#1a7d54", "#f0c94a"],
     storeColor: "#d1252a"
   },
@@ -23,8 +23,22 @@ const deals = [
     normal: 16.29,
     unit: "€1,05/L excl. statiegeld",
     valid: "nog 5 dagen",
-    tags: ["bier", "veltins", "krat"],
+    tags: ["bier", "veltins", "pils", "krat"],
     art: ["#174d8f", "#d7e7f9"],
+    storeColor: "#0b6aa8"
+  },
+  {
+    id: "trinkgut-warsteiner",
+    product: "Warsteiner krat 20 x 0,5L",
+    category: "Bier",
+    store: "TrinkGut",
+    city: "Goch",
+    price: 10.99,
+    normal: 16.99,
+    unit: "€1,10/L excl. statiegeld",
+    valid: "weekendactie",
+    tags: ["bier", "warsteiner", "pils", "krat"],
+    art: ["#24323a", "#d7b45f"],
     storeColor: "#0b6aa8"
   },
   {
@@ -42,46 +56,18 @@ const deals = [
     storeColor: "#d1252a"
   },
   {
-    id: "rewe-lavazza",
-    product: "Lavazza Crema e Aroma 1kg",
-    category: "Koffie",
-    store: "REWE",
+    id: "kaufland-fanta",
+    product: "Fanta Orange 12 x 1L",
+    category: "Frisdrank",
+    store: "Kaufland",
     city: "Kleve",
-    price: 9.49,
-    normal: 15.99,
-    unit: "€9,49/kg",
-    valid: "t/m zondag",
-    tags: ["koffie", "lavazza", "bonen"],
-    art: ["#3c2620", "#d8a24c"],
-    storeColor: "#d71920"
-  },
-  {
-    id: "dm-persil",
-    product: "Persil wasmiddel 100 wasbeurten",
-    category: "Wasmiddel",
-    store: "dm",
-    city: "Aachen",
-    price: 17.95,
-    normal: 26.99,
-    unit: "€0,18/wasbeurt",
-    valid: "alleen met app-coupon",
-    tags: ["wasmiddel", "persil", "voorraad"],
-    art: ["#0b6aa8", "#f4f8ff"],
-    storeColor: "#0f64b3"
-  },
-  {
-    id: "rossmann-pampers",
-    product: "Pampers Baby-Dry megapack",
-    category: "Luiers",
-    store: "Rossmann",
-    city: "Gronau",
-    price: 18.49,
-    normal: 25.95,
-    unit: "vanaf €0,21/stuk",
-    valid: "coupon combineerbaar",
-    tags: ["luiers", "pampers", "baby"],
-    art: ["#285d8f", "#f8d46d"],
-    storeColor: "#c8222f"
+    price: 8.49,
+    normal: 12.99,
+    unit: "€0,71/L excl. statiegeld",
+    valid: "t/m maandag",
+    tags: ["fanta", "frisdrank", "orange"],
+    art: ["#f28a26", "#ffe29c"],
+    storeColor: "#d1252a"
   },
   {
     id: "edeka-redbull",
@@ -98,37 +84,65 @@ const deals = [
     storeColor: "#f2c230"
   },
   {
-    id: "kaufland-frosch",
-    product: "Frosch allesreiniger 3-pack",
-    category: "Drogist",
-    store: "Kaufland",
+    id: "trinkgut-monster",
+    product: "Monster Energy 12 x 500ml",
+    category: "Energy",
+    store: "TrinkGut",
     city: "Kleve",
-    price: 4.79,
-    normal: 7.47,
-    unit: "€1,60/stuk",
+    price: 13.99,
+    normal: 20.28,
+    unit: "€2,33/L excl. statiegeld",
+    valid: "t/m vrijdag",
+    tags: ["monster", "energy", "tray"],
+    art: ["#111914", "#7ac943"],
+    storeColor: "#0b6aa8"
+  },
+  {
+    id: "kaufland-gerolsteiner",
+    product: "Gerolsteiner Sprudel 12 x 1L",
+    category: "Water",
+    store: "Kaufland",
+    city: "Emmerich",
+    price: 5.99,
+    normal: 8.99,
+    unit: "€0,50/L excl. statiegeld",
     valid: "t/m woensdag",
-    tags: ["schoonmaak", "frosch", "drogist"],
-    art: ["#2f8a4d", "#bfe8c0"],
+    tags: ["water", "gerolsteiner", "sprudel"],
+    art: ["#2f75bb", "#d9f1ff"],
     storeColor: "#d1252a"
   }
 ];
-
-const cityProfiles = {
-  kleve: { name: "Kleve", cost: 11.2 },
-  emmerich: { name: "Emmerich", cost: 12.6 },
-  goch: { name: "Goch", cost: 13.8 },
-  gronau: { name: "Gronau", cost: 15.4 },
-  aachen: { name: "Aachen", cost: 18.9 }
-};
 
 const state = {
   category: "Alles",
   store: "Alle winkels",
   query: "",
-  city: "kleve",
-  maxCost: 14,
-  watchlist: ["bier", "cola", "wasmiddel"],
-  trip: new Set(["kaufland-bitburger", "kaufland-coca-cola", "rewe-lavazza", "kaufland-frosch"])
+  activeView: "dashboard",
+  watchlist: [],
+  trip: new Set(),
+  route: {
+    distance: null,
+    fuelPrice: null,
+    consumption: null
+  }
+};
+
+const viewCopy = {
+  dashboard: {
+    kicker: "Overzicht",
+    title: "Zoek Duitse aanbiedingen",
+    subtitle: "Geen aannames vooraf. Zoek een product, vergelijk de deals en bouw zelf je ritlijst."
+  },
+  watchlist: {
+    kicker: "Watchlist",
+    title: "Volg alleen wat jij belangrijk vindt",
+    subtitle: "Voeg producten toe die je actief wilt volgen. Zonder eigen triggers blijft deze pagina leeg."
+  },
+  route: {
+    kicker: "Ritwaarde",
+    title: "Bereken of rijden loont",
+    subtitle: "Selecteer deals en vul afstand, brandstofprijs en verbruik in. Pas dan tonen we netto voordeel."
+  }
 };
 
 const formatter = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
@@ -136,6 +150,10 @@ const categories = ["Alles", ...new Set(deals.map((deal) => deal.category))];
 const stores = ["Alle winkels", ...new Set(deals.map((deal) => deal.store))];
 
 const els = {
+  pageKicker: document.querySelector("#pageKicker"),
+  pageTitle: document.querySelector("#pageTitle"),
+  pageSubtitle: document.querySelector("#pageSubtitle"),
+  metricRow: document.querySelector(".metric-row"),
   categoryFilters: document.querySelector("#categoryFilters"),
   storeFilters: document.querySelector("#storeFilters"),
   dealGrid: document.querySelector("#dealGrid"),
@@ -143,8 +161,6 @@ const els = {
   watchTags: document.querySelector("#watchTags"),
   dealCount: document.querySelector("#dealCount"),
   searchInput: document.querySelector("#searchInput"),
-  citySelect: document.querySelector("#citySelect"),
-  budgetInput: document.querySelector("#budgetInput"),
   netSavings: document.querySelector("#netSavings"),
   bestStore: document.querySelector("#bestStore"),
   watchHits: document.querySelector("#watchHits"),
@@ -153,7 +169,10 @@ const els = {
   routeCopy: document.querySelector("#routeCopy"),
   routeNet: document.querySelector("#routeNet"),
   watchForm: document.querySelector("#watchForm"),
-  watchInput: document.querySelector("#watchInput")
+  watchInput: document.querySelector("#watchInput"),
+  distanceInput: document.querySelector("#distanceInput"),
+  fuelPriceInput: document.querySelector("#fuelPriceInput"),
+  consumptionInput: document.querySelector("#consumptionInput")
 };
 
 function discount(deal) {
@@ -165,6 +184,29 @@ function score(deal) {
   if (percentage >= 0.36) return "Topdeal";
   if (percentage >= 0.24) return "Goed";
   return "Normaal";
+}
+
+function selectedDeals() {
+  return deals.filter((deal) => state.trip.has(deal.id));
+}
+
+function grossSavings() {
+  return selectedDeals().reduce((sum, deal) => sum + discount(deal), 0);
+}
+
+function routeReady() {
+  return state.route.distance > 0 && state.route.fuelPrice > 0 && state.route.consumption > 0;
+}
+
+function fuelCost() {
+  if (!routeReady()) return null;
+  return (state.route.distance * state.route.consumption * state.route.fuelPrice) / 100;
+}
+
+function netSavings() {
+  const cost = fuelCost();
+  if (cost === null || state.trip.size === 0) return null;
+  return grossSavings() - cost;
 }
 
 function matchesWatchlist(deal) {
@@ -183,7 +225,11 @@ function filteredDeals() {
     .sort((a, b) => discount(b) - discount(a));
 }
 
-function makeFilterButtons(items, active, onClick) {
+function emptyState(title, copy) {
+  return `<div class="empty-state"><strong>${title}</strong><span>${copy}</span></div>`;
+}
+
+function makeFilterButtons(items, active) {
   return items
     .map((item) => `<button class="${item === active ? "active" : ""}" type="button" data-value="${item}">${item}</button>`)
     .join("");
@@ -212,11 +258,18 @@ function dealCard(deal) {
           <div class="unit">${deal.unit}</div>
         </div>
         <button class="${inTrip ? "in-list" : ""}" type="button" data-trip="${deal.id}">
-          ${inTrip ? "Op ritlijst" : "Op lijst"}
+          ${inTrip ? "Verwijder uit ritlijst" : "Zet op ritlijst"}
         </button>
       </div>
     </article>
   `;
+}
+
+function renderHeader() {
+  const copy = viewCopy[state.activeView];
+  els.pageKicker.textContent = copy.kicker;
+  els.pageTitle.textContent = copy.title;
+  els.pageSubtitle.textContent = copy.subtitle;
 }
 
 function renderFilters() {
@@ -226,52 +279,85 @@ function renderFilters() {
 
 function renderDeals() {
   const visible = filteredDeals();
-  els.dealGrid.innerHTML = visible.map(dealCard).join("");
+  els.dealGrid.innerHTML = visible.length
+    ? visible.map(dealCard).join("")
+    : emptyState("Geen deals gevonden", "Pas je zoekterm of filter aan.");
   els.dealCount.textContent = `${visible.length} gevonden`;
-  els.watchGrid.innerHTML = deals.filter(matchesWatchlist).map(dealCard).join("");
+
+  const watchMatches = deals.filter(matchesWatchlist);
+  if (!state.watchlist.length) {
+    els.watchGrid.innerHTML = emptyState("Je watchlist is leeg", "Voeg bijvoorbeeld Bitburger, Coca-Cola of Red Bull toe.");
+  } else {
+    els.watchGrid.innerHTML = watchMatches.length
+      ? watchMatches.map(dealCard).join("")
+      : emptyState("Geen matches", "Je triggers zijn opgeslagen, maar er is nu geen passende deal.");
+  }
 }
 
 function renderWatchlist() {
-  els.watchTags.innerHTML = state.watchlist
-    .map((term) => `<span class="tag">${term}<button type="button" aria-label="${term} verwijderen" data-remove-watch="${term}">×</button></span>`)
-    .join("");
+  els.watchTags.innerHTML = state.watchlist.length
+    ? state.watchlist
+        .map((term) => `<span class="tag">${term}<button type="button" aria-label="${term} verwijderen" data-remove-watch="${term}">×</button></span>`)
+        .join("")
+    : emptyState("Nog geen triggers", "Gebruik de zoekbalk of voeg hier een merk/product toe.");
 }
 
 function renderMetrics() {
-  const selected = deals.filter((deal) => state.trip.has(deal.id));
-  const gross = selected.reduce((sum, deal) => sum + discount(deal), 0);
-  const cost = cityProfiles[state.city].cost;
-  const net = gross - cost;
-  const byStore = selected.reduce((acc, deal) => {
-    acc[deal.store] = (acc[deal.store] || 0) + discount(deal);
-    return acc;
-  }, {});
-  const best = Object.entries(byStore).sort((a, b) => b[1] - a[1])[0]?.[0] || "-";
+  const net = netSavings();
+  els.metricRow.classList.toggle("is-empty", state.trip.size === 0 && state.watchlist.length === 0);
+  els.netSavings.textContent = net === null ? "-" : formatter.format(net);
+  els.bestStore.textContent = state.trip.size ? `${state.trip.size} geselecteerd` : "Geen selectie";
+  els.watchHits.textContent = state.watchlist.length ? deals.filter(matchesWatchlist).length : "0";
+}
 
-  els.netSavings.textContent = formatter.format(net);
-  els.bestStore.textContent = best;
-  els.watchHits.textContent = deals.filter(matchesWatchlist).length;
-  els.routeNet.textContent = formatter.format(net);
-  els.routeTitle.textContent = net > 0 ? `${cityProfiles[state.city].name} is de rit waard` : "Nog niet de rit waard";
-  els.routeCopy.textContent = `Bruto besparing ${formatter.format(gross)} minus geschatte ritkosten ${formatter.format(cost)}. Je ingestelde maximum is ${formatter.format(state.maxCost)}.`;
+function renderRoute() {
+  const selected = selectedDeals();
+  const gross = grossSavings();
+  const cost = fuelCost();
+  const net = netSavings();
+
+  if (!selected.length) {
+    els.routeTitle.textContent = "Nog geen ritlijst";
+    els.routeCopy.textContent = "Zet eerst aanbiedingen op je ritlijst. Daarna kun je eerlijk rekenen.";
+    els.routeNet.textContent = "-";
+  } else if (cost === null) {
+    els.routeTitle.textContent = "Ritgegevens nodig";
+    els.routeCopy.textContent = `Geselecteerde besparing: ${formatter.format(gross)}. Vul retourafstand, literprijs en verbruik in voor netto voordeel.`;
+    els.routeNet.textContent = "-";
+  } else {
+    els.routeTitle.textContent = net > 0 ? "Deze rit lijkt te lonen" : "Deze rit loont nog niet";
+    els.routeCopy.textContent = `Besparing ${formatter.format(gross)} - brandstof ${formatter.format(cost)} = ${formatter.format(net)} netto.`;
+    els.routeNet.textContent = formatter.format(net);
+  }
+
   els.tripList.innerHTML = selected.length
     ? selected.map((deal) => `<div class="trip-row"><div><strong>${deal.product}</strong><br><span>${deal.store} · ${deal.city}</span></div><strong>${formatter.format(discount(deal))}</strong></div>`).join("")
-    : `<div class="trip-row"><strong>Nog geen deals geselecteerd</strong><span>Kies aanbiedingen met "Op lijst".</span></div>`;
+    : emptyState("Ritlijst is leeg", "Klik in Overzicht op 'Zet op ritlijst' bij deals die je echt zou kopen.");
+}
+
+function renderView() {
+  document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.view === state.activeView));
+  document.querySelectorAll(".view").forEach((view) => view.classList.remove("active"));
+  document.querySelector(`#${state.activeView}View`).classList.add("active");
+  document.querySelector(".toolbar").hidden = state.activeView !== "dashboard";
 }
 
 function render() {
+  renderHeader();
+  renderView();
   renderFilters();
   renderDeals();
   renderWatchlist();
   renderMetrics();
+  renderRoute();
 }
 
 document.addEventListener("click", (event) => {
   const nav = event.target.closest("[data-view]");
   if (nav) {
-    document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item === nav));
-    document.querySelectorAll(".view").forEach((view) => view.classList.remove("active"));
-    document.querySelector(`#${nav.dataset.view}View`).classList.add("active");
+    state.activeView = nav.dataset.view;
+    render();
+    document.querySelector("main").scrollIntoView({ block: "start" });
   }
 
   const category = event.target.closest("#categoryFilters [data-value]");
@@ -305,16 +391,6 @@ els.searchInput.addEventListener("input", (event) => {
   renderDeals();
 });
 
-els.citySelect.addEventListener("change", (event) => {
-  state.city = event.target.value;
-  renderMetrics();
-});
-
-els.budgetInput.addEventListener("input", (event) => {
-  state.maxCost = Number(event.target.value || 0);
-  renderMetrics();
-});
-
 els.watchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const value = els.watchInput.value.trim().toLowerCase();
@@ -323,6 +399,15 @@ els.watchForm.addEventListener("submit", (event) => {
     els.watchInput.value = "";
     render();
   }
+});
+
+[els.distanceInput, els.fuelPriceInput, els.consumptionInput].forEach((input) => {
+  input.addEventListener("input", () => {
+    state.route.distance = Number(els.distanceInput.value.replace(",", ".")) || null;
+    state.route.fuelPrice = Number(els.fuelPriceInput.value.replace(",", ".")) || null;
+    state.route.consumption = Number(els.consumptionInput.value.replace(",", ".")) || null;
+    render();
+  });
 });
 
 render();
