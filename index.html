@@ -4,86 +4,115 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>GrensDeal Kleve</title>
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
-    <div class="app-shell">
-      <header class="app-header">
-        <div class="brand">
-          <div class="brand-mark">GD</div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">GD</div>
+        <div>
+          <p>GrensDeal Kleve</p>
+          <span>Echte folders, simpele ritwaarde</span>
+        </div>
+      </div>
+      <div class="net-pill">
+        <span>Ritwaarde</span>
+        <strong id="netValue">€0,00</strong>
+      </div>
+    </header>
+
+    <main class="app-grid">
+      <section class="viewer-panel">
+        <div class="viewer-head">
           <div>
-            <p>GrensDeal Kleve</p>
-            <span>Kaufland + TrinkGut folderplanner</span>
+            <p class="eyebrow">Folder</p>
+            <h1 id="folderTitle">Kaufland Kleve</h1>
           </div>
+          <div class="store-tabs" id="storeTabs"></div>
         </div>
-        <div class="trip-total">
-          <span>Ritwaarde</span>
-          <strong id="netValue">€0,00</strong>
-        </div>
-      </header>
 
-      <main class="layout">
-        <section class="folder-panel" aria-label="Folders">
-          <div class="section-head">
+        <div class="folder-launch">
+          <p id="folderDescription">Ik zet de interessante aanbiedingen uit folderbronnen hieronder als klikbare kaartjes.</p>
+          <a id="openFolderLink" href="#" target="_blank" rel="noreferrer">Echte folder openen</a>
+          <span>Bronnen zijn publieke folderpagina's. Controleer een kaartje met de bronlink voordat je gaat rijden.</span>
+        </div>
+
+        <section class="offers-section">
+          <div class="card-title-row">
             <div>
-              <p class="eyebrow">Kleve folders</p>
-              <h1>Blader en tik aan wat mee moet</h1>
+              <p class="eyebrow">Interessant</p>
+              <h2>Energydrank & sterke drank</h2>
             </div>
-            <div class="store-switch" id="storeSwitch" aria-label="Winkel filter"></div>
           </div>
+          <div class="offer-grid" id="offerGrid"></div>
+        </section>
+      </section>
 
-          <div class="folder-links" id="folderLinks"></div>
-          <div class="folder-grid" id="folderGrid"></div>
+      <aside class="side-panel">
+        <section class="card">
+          <p class="eyebrow">Uit folder toevoegen</p>
+          <h2>Item overnemen</h2>
+          <form class="add-form" id="addForm">
+            <label>
+              <span>Product</span>
+              <input id="productInput" type="text" placeholder="Bijv. Bitburger krat" required />
+            </label>
+            <div class="split">
+              <label>
+                <span>Actieprijs</span>
+                <input id="priceInput" type="text" inputmode="decimal" placeholder="9,99" required />
+              </label>
+              <label>
+                <span>Voordeel</span>
+                <input id="savingInput" type="text" inputmode="decimal" placeholder="5,50" />
+              </label>
+            </div>
+            <button type="submit">Toevoegen aan overzicht</button>
+          </form>
         </section>
 
-        <aside class="basket-panel" aria-label="Selectie en ritwaarde">
-          <section class="basket-card">
-            <div class="section-head compact">
-              <div>
-                <p class="eyebrow">Jouw selectie</p>
-                <h2>Meenemen</h2>
-              </div>
-              <button class="ghost-button" id="clearBasket" type="button">Leeg</button>
+        <section class="card">
+          <div class="card-title-row">
+            <div>
+              <p class="eyebrow">Overzicht</p>
+              <h2>Geselecteerd</h2>
             </div>
-            <div class="basket-list" id="basketList"></div>
-          </section>
+            <button class="ghost" id="clearItems" type="button">Leeg</button>
+          </div>
+          <div class="items-list" id="itemsList"></div>
+        </section>
 
-          <section class="basket-card">
-            <div class="section-head compact">
-              <div>
-                <p class="eyebrow">Ritkosten</p>
-                <h2>Vaste waardes</h2>
+        <section class="card">
+          <p class="eyebrow">Rit</p>
+          <h2>Vaste waardes</h2>
+          <form class="trip-form">
+            <label>
+              <span>Retourafstand</span>
+              <div class="with-unit">
+                <input id="distanceInput" type="text" inputmode="decimal" value="320" />
+                <b>km</b>
               </div>
-            </div>
-            <form class="trip-form" id="tripForm">
-              <label>
-                <span>Retourafstand</span>
-                <div class="input-unit">
-                  <input id="distanceInput" type="text" inputmode="decimal" value="320" />
-                  <b>km</b>
-                </div>
-              </label>
-              <label>
-                <span>Brandstofprijs</span>
-                <div class="input-unit">
-                  <input id="fuelPriceInput" type="text" inputmode="decimal" value="1,89" />
-                  <b>€/L</b>
-                </div>
-              </label>
-              <label>
-                <span>Verbruik</span>
-                <div class="input-unit">
-                  <input id="consumptionInput" type="text" inputmode="decimal" value="6,5" />
-                  <b>L/100</b>
-                </div>
-              </label>
-            </form>
-            <div class="math-box" id="mathBox"></div>
-          </section>
-        </aside>
-      </main>
-    </div>
+            </label>
+            <label>
+              <span>Brandstofprijs</span>
+              <div class="with-unit">
+                <input id="fuelInput" type="text" inputmode="decimal" value="1,89" />
+                <b>€/L</b>
+              </div>
+            </label>
+            <label>
+              <span>Verbruik</span>
+              <div class="with-unit">
+                <input id="usageInput" type="text" inputmode="decimal" value="6,5" />
+                <b>L/100</b>
+              </div>
+            </label>
+          </form>
+          <div class="totals" id="totals"></div>
+        </section>
+      </aside>
+    </main>
 
-    <script src="app.js?v=3"></script>
+    <script src="app.js?v=5"></script>
   </body>
 </html>

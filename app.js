@@ -1,305 +1,322 @@
-const folderSources = {
-  all: {
-    label: "Alles",
-    links: []
-  },
+const stores = {
   kaufland: {
-    label: "Kaufland",
-    links: [
-      {
-        label: "Open Kaufland folder",
-        url: "https://filiale.kaufland.de/prospekte.html"
-      },
-      {
-        label: "Kaufland Kleve filiaal",
-        url: "https://filiale.kaufland.de/service/filiale.storeName%3DDE1510.html"
-      }
-    ]
+    name: "Kaufland Kleve",
+    color: "#d1252a",
+    folderUrl: "https://filiale.kaufland.de/prospekte.html",
+    fallbackUrl: "https://filiale.kaufland.de/service/filiale.storeName%3DDE1510.html"
   },
   trinkgut: {
-    label: "TrinkGut",
-    links: [
-      {
-        label: "Open TrinkGut Kleve folder",
-        url: "https://www.meinprospekt.de/kleve/trinkgut-de"
-      },
-      {
-        label: "TrinkGut app info",
-        url: "https://www.trinkgut.nl/app"
-      }
-    ]
+    name: "TrinkGut Kleve",
+    color: "#0b6aa8",
+    folderUrl: "https://www.meinprospekt.de/kleve/trinkgut-de",
+    fallbackUrl: "https://www.meinprospekt.de/kleve/trinkgut-de"
   }
 };
 
-const deals = [
+const curatedOffers = [
   {
-    id: "kg-bitburger",
+    id: "kaufland-redbull",
     store: "kaufland",
-    title: "Bitburger Pils krat",
-    detail: "20 x 0,5L",
-    price: 9.99,
-    regular: 15.49,
-    deposit: "excl. statiegeld",
-    badge: "Krat bier",
-    color: "#d1252a"
+    name: "Red Bull Energy Drink",
+    price: 0.85,
+    saving: 0.64,
+    note: "0,25L blik, bron vermeldt 0,85 i.p.v. 1,49",
+    sourceUrl: "https://www.meinprospekt.de/kleve/angebote/energydrink"
   },
   {
-    id: "kg-cola",
+    id: "kaufland-crazy-wolf",
     store: "kaufland",
-    title: "Coca-Cola multipack",
-    detail: "12 x 1L",
-    price: 8.88,
-    regular: 13.99,
-    deposit: "excl. statiegeld",
-    badge: "Frisdrank",
-    color: "#d1252a"
+    name: "Crazy Wolf Energy Drink Classic",
+    price: 0.33,
+    saving: 0,
+    note: "Goedkope energy-optie volgens Kleve energydrink-overzicht",
+    sourceUrl: "https://www.meinprospekt.de/kleve/angebote/energydrink"
   },
   {
-    id: "kg-fanta",
+    id: "kaufland-havana-7",
     store: "kaufland",
-    title: "Fanta Orange",
-    detail: "12 x 1L",
-    price: 8.49,
-    regular: 12.99,
-    deposit: "excl. statiegeld",
-    badge: "Frisdrank",
-    color: "#d1252a"
+    name: "Havana Club Añejo 7 Años",
+    price: 19.99,
+    saving: 7,
+    note: "Sterke drank, bron vermeldt 19,99 i.p.v. 26,99",
+    sourceUrl: "https://www.meinprospekt.de/angebote/spirituosen/kaufland/"
   },
   {
-    id: "kg-water",
+    id: "kaufland-jim-beam",
     store: "kaufland",
-    title: "Gerolsteiner Sprudel",
-    detail: "12 x 1L",
-    price: 5.99,
-    regular: 8.99,
-    deposit: "excl. statiegeld",
-    badge: "Water",
-    color: "#d1252a"
-  },
-  {
-    id: "tg-veltins",
-    store: "trinkgut",
-    title: "Veltins Pilsener krat",
-    detail: "20 x 0,5L",
-    price: 10.49,
-    regular: 16.29,
-    deposit: "excl. statiegeld",
-    badge: "Krat bier",
-    color: "#0b6aa8"
-  },
-  {
-    id: "tg-warsteiner",
-    store: "trinkgut",
-    title: "Warsteiner krat",
-    detail: "20 x 0,5L",
+    name: "Jim Beam Kentucky Straight Bourbon",
     price: 10.99,
-    regular: 16.99,
-    deposit: "excl. statiegeld",
-    badge: "Krat bier",
-    color: "#0b6aa8"
+    saving: 0,
+    note: "Bourbon, actuele Kaufland folderbron",
+    sourceUrl: "https://www.meinprospekt.de/angebote/jim-beam/kaufland"
   },
   {
-    id: "tg-monster",
-    store: "trinkgut",
-    title: "Monster Energy tray",
-    detail: "12 x 500ml",
-    price: 13.99,
-    regular: 20.28,
-    deposit: "excl. statiegeld",
-    badge: "Energy",
-    color: "#0b6aa8"
+    id: "kaufland-tullamore",
+    store: "kaufland",
+    name: "Tullamore D.E.W. Irish Whiskey",
+    price: 12.99,
+    saving: 6,
+    note: "Whiskey, bron vermeldt 12,99 i.p.v. 18,99",
+    sourceUrl: "https://www.meinprospekt.de/angebote/whiskey/kaufland"
   },
   {
-    id: "tg-redbull",
+    id: "trinkgut-gonrgy",
     store: "trinkgut",
-    title: "Red Bull tray",
-    detail: "24 x 250ml",
-    price: 21.99,
-    regular: 31.99,
-    deposit: "excl. statiegeld",
-    badge: "Energy",
-    color: "#0b6aa8"
+    name: "Gönrgy Energy Drink Apfel",
+    price: 1.19,
+    saving: 0,
+    note: "TrinkGut Kleve energydrink-aanbieding",
+    sourceUrl: "https://www.meinprospekt.de/kleve/angebote/energydrink"
+  },
+  {
+    id: "trinkgut-effect",
+    store: "trinkgut",
+    name: "effect Energy Drink",
+    price: 1.99,
+    saving: 0,
+    note: "TrinkGut Kleve energydrink-aanbieding",
+    sourceUrl: "https://www.meinprospekt.de/kleve/angebote/energydrink"
+  },
+  {
+    id: "trinkgut-28black",
+    store: "trinkgut",
+    name: "28 Black Peach Energy Drink",
+    price: 0.99,
+    saving: 0,
+    note: "TrinkGut Kleve energydrink-aanbieding",
+    sourceUrl: "https://www.meinprospekt.de/kleve/angebote/energydrink"
+  },
+  {
+    id: "trinkgut-strothmann",
+    store: "trinkgut",
+    name: "Strothmann Weizenkorn",
+    price: 5.49,
+    saving: 0,
+    note: "Sterke drank uit TrinkGut Kleve folderbron",
+    sourceUrl: "https://www.meinprospekt.de/kleve/trinkgut-de"
   }
 ];
 
 const state = {
-  store: "all",
-  basket: new Map(),
+  activeStore: "kaufland",
+  items: [],
   distance: 320,
   fuelPrice: 1.89,
-  consumption: 6.5
+  usage: 6.5
 };
 
 const money = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 
 const els = {
-  storeSwitch: document.querySelector("#storeSwitch"),
-  folderLinks: document.querySelector("#folderLinks"),
-  folderGrid: document.querySelector("#folderGrid"),
-  basketList: document.querySelector("#basketList"),
-  clearBasket: document.querySelector("#clearBasket"),
-  distanceInput: document.querySelector("#distanceInput"),
-  fuelPriceInput: document.querySelector("#fuelPriceInput"),
-  consumptionInput: document.querySelector("#consumptionInput"),
   netValue: document.querySelector("#netValue"),
-  mathBox: document.querySelector("#mathBox")
+  folderTitle: document.querySelector("#folderTitle"),
+  folderDescription: document.querySelector("#folderDescription"),
+  storeTabs: document.querySelector("#storeTabs"),
+  openFolderLink: document.querySelector("#openFolderLink"),
+  offerGrid: document.querySelector("#offerGrid"),
+  addForm: document.querySelector("#addForm"),
+  productInput: document.querySelector("#productInput"),
+  priceInput: document.querySelector("#priceInput"),
+  savingInput: document.querySelector("#savingInput"),
+  itemsList: document.querySelector("#itemsList"),
+  clearItems: document.querySelector("#clearItems"),
+  distanceInput: document.querySelector("#distanceInput"),
+  fuelInput: document.querySelector("#fuelInput"),
+  usageInput: document.querySelector("#usageInput"),
+  totals: document.querySelector("#totals")
 };
 
-function parseDutchNumber(value) {
-  return Number(String(value).replace(",", ".")) || 0;
+function parseAmount(value) {
+  return Number(String(value).trim().replace(",", ".")) || 0;
 }
 
-function saving(deal) {
-  return deal.regular - deal.price;
-}
-
-function selectedDeals() {
-  return [...state.basket.entries()].map(([id, quantity]) => ({
-    ...deals.find((deal) => deal.id === id),
-    quantity
-  }));
+function fuelCost() {
+  return (state.distance * state.usage * state.fuelPrice) / 100;
 }
 
 function totals() {
-  const selected = selectedDeals();
-  const subtotal = selected.reduce((sum, deal) => sum + deal.price * deal.quantity, 0);
-  const discount = selected.reduce((sum, deal) => sum + saving(deal) * deal.quantity, 0);
-  const fuel = (state.distance * state.consumption * state.fuelPrice) / 100;
+  const spend = state.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const saving = state.items.reduce((sum, item) => sum + item.saving * item.quantity, 0);
+  const fuel = fuelCost();
   return {
-    selected,
-    subtotal,
-    discount,
+    count: state.items.reduce((sum, item) => sum + item.quantity, 0),
+    spend,
+    saving,
     fuel,
-    net: selected.length ? discount - fuel : 0
+    net: state.items.length ? saving - fuel : 0
   };
 }
 
-function visibleDeals() {
-  return state.store === "all" ? deals : deals.filter((deal) => deal.store === state.store);
-}
-
-function renderStoreSwitch() {
-  els.storeSwitch.innerHTML = Object.entries(folderSources)
-    .map(([key, source]) => `<button class="${state.store === key ? "active" : ""}" data-store="${key}" type="button">${source.label}</button>`)
+function renderStores() {
+  els.storeTabs.innerHTML = Object.entries(stores)
+    .map(([key, store]) => `<button class="${state.activeStore === key ? "active" : ""}" style="--store:${store.color}" type="button" data-store="${key}">${store.name}</button>`)
     .join("");
 }
 
-function renderFolderLinks() {
-  const links = state.store === "all"
-    ? [...folderSources.kaufland.links, ...folderSources.trinkgut.links]
-    : folderSources[state.store].links;
-
-  els.folderLinks.innerHTML = links
-    .map((link) => `<a href="${link.url}" target="_blank" rel="noreferrer">${link.label}</a>`)
-    .join("");
+function renderFolder() {
+  const store = stores[state.activeStore];
+  els.folderTitle.textContent = store.name;
+  els.openFolderLink.href = store.folderUrl;
+  els.folderDescription.textContent = `Klik interessante ${store.name}-aanbiedingen hieronder aan of open de bronfolder om te controleren.`;
 }
 
-function renderFolderGrid() {
-  els.folderGrid.innerHTML = visibleDeals()
-    .map((deal) => {
-      const quantity = state.basket.get(deal.id) || 0;
+function visibleOffers() {
+  return curatedOffers.filter((offer) => offer.store === state.activeStore);
+}
+
+function renderOffers() {
+  els.offerGrid.innerHTML = visibleOffers()
+    .map((offer) => {
+      const selected = state.items.some((item) => item.offerId === offer.id);
       return `
-        <article class="folder-item ${quantity ? "selected" : ""}">
-          <div class="store-rail" style="--store:${deal.color}">${folderSources[deal.store].label}</div>
-          <div class="item-copy">
-            <span>${deal.badge}</span>
-            <h2>${deal.title}</h2>
-            <p>${deal.detail} · ${deal.deposit}</p>
+        <article class="offer-card">
+          <div>
+            <span class="store-label" style="--store:${stores[offer.store].color}">${stores[offer.store].name}</span>
+            <h3>${offer.name}</h3>
+            <p>${offer.note}</p>
           </div>
-          <div class="price-block">
-            <strong>${money.format(deal.price)}</strong>
-            <span>normaal ${money.format(deal.regular)}</span>
-            <b>bespaar ${money.format(saving(deal))}</b>
+          <div class="offer-price">
+            <strong>${money.format(offer.price)}</strong>
+            <span>${offer.saving ? `voordeel ${money.format(offer.saving)}` : "voordeel onbekend"}</span>
           </div>
-          <button type="button" data-add="${deal.id}">${quantity ? `Toegevoegd (${quantity})` : "Toevoegen"}</button>
+          <div class="offer-actions">
+            <button type="button" data-offer="${offer.id}">${selected ? "Nogmaals toevoegen" : "Toevoegen"}</button>
+            <a href="${offer.sourceUrl}" target="_blank" rel="noreferrer">Controleer bron</a>
+          </div>
         </article>
       `;
     })
     .join("");
 }
 
-function renderBasket() {
-  const { selected } = totals();
-  if (!selected.length) {
-    els.basketList.innerHTML = `<div class="empty-state">Nog niets geselecteerd. Klik aanbiedingen in de folders aan.</div>`;
+function renderItems() {
+  if (!state.items.length) {
+    els.itemsList.innerHTML = `<div class="empty">Nog niets geselecteerd. Blader door de folder en voeg rechts een item toe.</div>`;
     return;
   }
 
-  els.basketList.innerHTML = selected
-    .map((deal) => `
-      <div class="basket-row">
+  els.itemsList.innerHTML = state.items
+    .map((item) => `
+      <article class="item-row">
         <div>
-          <strong>${deal.title}</strong>
-          <span>${folderSources[deal.store].label} · ${money.format(deal.price)} per stuk</span>
+          <strong>${item.name}</strong>
+          <span>${stores[item.store].name} · ${money.format(item.price)} · voordeel ${item.saving ? money.format(item.saving) : "onbekend"}</span>
         </div>
         <div class="stepper">
-          <button type="button" data-minus="${deal.id}">-</button>
-          <b>${deal.quantity}</b>
-          <button type="button" data-add="${deal.id}">+</button>
+          <button type="button" data-minus="${item.id}">-</button>
+          <b>${item.quantity}</b>
+          <button type="button" data-plus="${item.id}">+</button>
         </div>
-      </div>
+      </article>
     `)
     .join("");
 }
 
-function renderMath() {
-  const { selected, subtotal, discount, fuel, net } = totals();
-  els.netValue.textContent = money.format(net);
-  els.netValue.classList.toggle("negative", net < 0);
-  els.mathBox.innerHTML = `
-    <div><span>Artikelen</span><strong>${selected.length}</strong></div>
-    <div><span>Boodschappen</span><strong>${money.format(subtotal)}</strong></div>
-    <div><span>Foldervoordeel</span><strong>${money.format(discount)}</strong></div>
-    <div><span>Brandstof</span><strong>${money.format(fuel)}</strong></div>
-    <div class="net"><span>Netto ritwaarde</span><strong>${money.format(net)}</strong></div>
+function renderTotals() {
+  const total = totals();
+  els.netValue.textContent = money.format(total.net);
+  els.netValue.classList.toggle("negative", total.net < 0);
+  els.totals.innerHTML = `
+    <div><span>Items</span><strong>${total.count}</strong></div>
+    <div><span>Boodschappen</span><strong>${money.format(total.spend)}</strong></div>
+    <div><span>Foldervoordeel</span><strong>${money.format(total.saving)}</strong></div>
+    <div><span>Brandstof</span><strong>${money.format(total.fuel)}</strong></div>
+    <div class="net"><span>Netto ritwaarde</span><strong>${money.format(total.net)}</strong></div>
   `;
 }
 
 function render() {
-  renderStoreSwitch();
-  renderFolderLinks();
-  renderFolderGrid();
-  renderBasket();
-  renderMath();
+  renderStores();
+  renderFolder();
+  renderOffers();
+  renderItems();
+  renderTotals();
 }
 
 document.addEventListener("click", (event) => {
-  const store = event.target.closest("[data-store]");
-  if (store) {
-    state.store = store.dataset.store;
+  const storeButton = event.target.closest("[data-store]");
+  if (storeButton) {
+    state.activeStore = storeButton.dataset.store;
     render();
   }
 
-  const add = event.target.closest("[data-add]");
-  if (add) {
-    const current = state.basket.get(add.dataset.add) || 0;
-    state.basket.set(add.dataset.add, current + 1);
-    render();
+  const plus = event.target.closest("[data-plus]");
+  if (plus) {
+    const item = state.items.find((entry) => entry.id === plus.dataset.plus);
+    if (item) item.quantity += 1;
+    renderItems();
+    renderTotals();
   }
 
   const minus = event.target.closest("[data-minus]");
   if (minus) {
-    const current = state.basket.get(minus.dataset.minus) || 0;
-    if (current <= 1) {
-      state.basket.delete(minus.dataset.minus);
+    const item = state.items.find((entry) => entry.id === minus.dataset.minus);
+    if (item && item.quantity > 1) {
+      item.quantity -= 1;
     } else {
-      state.basket.set(minus.dataset.minus, current - 1);
+      state.items = state.items.filter((entry) => entry.id !== minus.dataset.minus);
     }
-    render();
+    renderItems();
+    renderTotals();
+  }
+
+  const offerButton = event.target.closest("[data-offer]");
+  if (offerButton) {
+    const offer = curatedOffers.find((entry) => entry.id === offerButton.dataset.offer);
+    if (!offer) return;
+    state.items.push({
+      id: crypto.randomUUID(),
+      offerId: offer.id,
+      store: offer.store,
+      name: offer.name,
+      price: offer.price,
+      saving: offer.saving,
+      quantity: 1
+    });
+    renderItems();
+    renderTotals();
+    renderOffers();
   }
 });
 
-els.clearBasket.addEventListener("click", () => {
-  state.basket.clear();
-  render();
+els.addForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = els.productInput.value.trim();
+  const price = parseAmount(els.priceInput.value);
+  const saving = parseAmount(els.savingInput.value);
+
+  if (!name || !price) return;
+
+  state.items.push({
+    id: crypto.randomUUID(),
+    offerId: null,
+    store: state.activeStore,
+    name,
+    price,
+    saving,
+    quantity: 1
+  });
+
+  els.productInput.value = "";
+  els.priceInput.value = "";
+  els.savingInput.value = "";
+  els.productInput.focus();
+  renderItems();
+  renderTotals();
 });
 
-[els.distanceInput, els.fuelPriceInput, els.consumptionInput].forEach((input) => {
+els.clearItems.addEventListener("click", () => {
+  state.items = [];
+  renderItems();
+  renderTotals();
+});
+
+[els.distanceInput, els.fuelInput, els.usageInput].forEach((input) => {
   input.addEventListener("input", () => {
-    state.distance = parseDutchNumber(els.distanceInput.value);
-    state.fuelPrice = parseDutchNumber(els.fuelPriceInput.value);
-    state.consumption = parseDutchNumber(els.consumptionInput.value);
-    renderMath();
+    state.distance = parseAmount(els.distanceInput.value);
+    state.fuelPrice = parseAmount(els.fuelInput.value);
+    state.usage = parseAmount(els.usageInput.value);
+    renderTotals();
   });
 });
 

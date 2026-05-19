@@ -1,13 +1,12 @@
 :root {
   --ink: #17201b;
-  --muted: #6f766f;
-  --paper: #f5f1e8;
+  --muted: #677169;
+  --paper: #f4efe5;
   --panel: #fffaf0;
-  --line: #ded4c3;
+  --line: #ded3c0;
   --green: #176b4c;
   --gold: #f1b73c;
   --red: #c94235;
-  --blue: #0b6aa8;
   --shadow: 0 18px 45px rgba(30, 25, 15, 0.12);
 }
 
@@ -32,11 +31,7 @@ button {
   cursor: pointer;
 }
 
-.app-shell {
-  min-height: 100vh;
-}
-
-.app-header {
+.topbar {
   position: sticky;
   top: 0;
   z-index: 10;
@@ -79,12 +74,12 @@ button {
 }
 
 .brand span,
-.trip-total span {
+.net-pill span {
   color: #d5ddcf;
   font-size: 0.84rem;
 }
 
-.trip-total {
+.net-pill {
   min-width: 180px;
   padding: 10px 14px;
   border: 1px solid rgba(255, 250, 240, 0.2);
@@ -92,28 +87,28 @@ button {
   background: rgba(255, 250, 240, 0.09);
 }
 
-.trip-total strong {
+.net-pill strong {
   display: block;
   font-size: 1.55rem;
 }
 
-.trip-total strong.negative {
+.net-pill strong.negative {
   color: #ffb5aa;
 }
 
-.layout {
+.app-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 390px;
   gap: 18px;
   padding: 22px;
 }
 
-.folder-panel,
-.basket-panel {
+.viewer-panel,
+.side-panel {
   min-width: 0;
 }
 
-.basket-panel {
+.side-panel {
   position: sticky;
   top: 92px;
   align-self: start;
@@ -121,7 +116,8 @@ button {
   gap: 14px;
 }
 
-.section-head {
+.viewer-head,
+.card-title-row {
   display: flex;
   align-items: end;
   justify-content: space-between;
@@ -129,7 +125,7 @@ button {
   margin-bottom: 14px;
 }
 
-.section-head.compact {
+.card-title-row {
   align-items: center;
 }
 
@@ -147,25 +143,23 @@ h2 {
 }
 
 h1 {
-  max-width: 720px;
-  font-size: clamp(2rem, 4vw, 4.4rem);
+  font-size: clamp(2rem, 4vw, 4.2rem);
 }
 
 h2 {
   font-size: 1.35rem;
 }
 
-.store-switch,
-.folder-links {
+.store-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.store-switch button,
-.folder-links a,
-.ghost-button,
-.folder-item button,
+.store-tabs button,
+.folder-launch a,
+.add-form button,
+.ghost,
 .stepper button {
   min-height: 40px;
   border: 1px solid var(--line);
@@ -177,91 +171,132 @@ h2 {
   text-decoration: none;
 }
 
-.store-switch button.active {
-  background: var(--ink);
-  color: #fffaf0;
-  border-color: var(--ink);
-}
-
-.folder-links {
-  margin-bottom: 16px;
-}
-
-.folder-links a {
-  display: inline-flex;
-  align-items: center;
-  color: var(--blue);
-}
-
-.folder-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 14px;
-}
-
-.folder-item {
-  display: grid;
-  gap: 14px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-  box-shadow: var(--shadow);
-}
-
-.folder-item.selected {
-  outline: 3px solid rgba(23, 107, 76, 0.28);
-}
-
-.store-rail {
-  width: fit-content;
-  border-radius: 999px;
-  padding: 6px 10px;
+.store-tabs button.active {
   background: var(--store);
   color: #fff;
-  font-weight: 950;
-  font-size: 0.78rem;
+  border-color: var(--store);
 }
 
-.item-copy span {
-  color: var(--muted);
-  font-weight: 800;
-}
-
-.item-copy h2 {
-  margin-top: 5px;
-}
-
-.item-copy p {
-  margin: 7px 0 0;
-  color: var(--muted);
-}
-
-.price-block {
-  display: grid;
-  gap: 4px;
-}
-
-.price-block strong {
-  font-size: 2.45rem;
-  line-height: 1;
-}
-
-.price-block span {
-  color: var(--muted);
-}
-
-.price-block b {
-  color: var(--green);
-}
-
-.folder-item button {
+.folder-launch a {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
   background: var(--green);
   color: #fff;
   border-color: var(--green);
 }
 
-.basket-card {
+.folder-launch {
+  display: grid;
+  gap: 12px;
+  min-height: 260px;
+  align-content: center;
+  justify-items: start;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(23, 107, 76, 0.08), transparent 35%),
+    #fffdf8;
+  box-shadow: var(--shadow);
+}
+
+.offers-section {
+  margin-top: 18px;
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.offer-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf8;
+  box-shadow: var(--shadow);
+}
+
+.store-label {
+  display: inline-flex;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: var(--store);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 950;
+}
+
+.offer-card h3 {
+  margin: 10px 0 0;
+  font-size: 1.22rem;
+  line-height: 1.12;
+}
+
+.offer-card p {
+  margin: 7px 0 0;
+  color: var(--muted);
+}
+
+.offer-price strong {
+  display: block;
+  font-size: 2rem;
+}
+
+.offer-price span {
+  color: var(--green);
+  font-weight: 900;
+}
+
+.offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.offer-actions button,
+.offer-actions a {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 11px;
+  background: #fffdf8;
+  color: var(--ink);
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.offer-actions button {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+.offer-actions a {
+  display: inline-flex;
+  align-items: center;
+  color: #0b6aa8;
+}
+
+.folder-launch p {
+  max-width: 680px;
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 2.5rem);
+  font-weight: 950;
+  line-height: 1.1;
+}
+
+.folder-launch span {
+  color: var(--muted);
+  max-width: 640px;
+}
+
+.card {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -269,12 +304,66 @@ h2 {
   box-shadow: var(--shadow);
 }
 
-.basket-list {
+.add-form,
+.trip-form,
+.items-list {
   display: grid;
   gap: 10px;
 }
 
-.basket-row {
+.add-form label,
+.trip-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.add-form input,
+.with-unit {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.add-form input {
+  padding: 0 12px;
+}
+
+.with-unit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  overflow: hidden;
+}
+
+.with-unit input {
+  min-height: 42px;
+  border: 0;
+  padding: 0 12px;
+  outline: 0;
+  background: transparent;
+}
+
+.with-unit b {
+  padding-right: 12px;
+}
+
+.add-form button {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+.item-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -285,7 +374,7 @@ h2 {
   background: var(--panel);
 }
 
-.basket-row span {
+.item-row span {
   display: block;
   margin-top: 3px;
   color: var(--muted);
@@ -304,58 +393,24 @@ h2 {
   padding: 0;
 }
 
-.trip-form {
-  display: grid;
-  gap: 10px;
-}
-
-.trip-form label {
-  display: grid;
-  gap: 6px;
-  color: var(--muted);
-  font-weight: 800;
-}
-
-.input-unit {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-  background: #fff;
-}
-
-.input-unit input {
-  min-height: 42px;
-  border: 0;
-  padding: 0 12px;
-  background: transparent;
-  outline: 0;
-}
-
-.input-unit b {
-  padding-right: 12px;
-}
-
-.math-box {
+.totals {
   display: grid;
   gap: 8px;
   margin-top: 14px;
 }
 
-.math-box div {
+.totals div {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   color: var(--muted);
 }
 
-.math-box strong {
+.totals strong {
   color: var(--ink);
 }
 
-.math-box .net {
+.totals .net {
   margin-top: 8px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
@@ -363,7 +418,7 @@ h2 {
   font-weight: 950;
 }
 
-.empty-state {
+.empty {
   padding: 16px;
   border: 1px dashed #b9ad9c;
   border-radius: 8px;
@@ -371,29 +426,38 @@ h2 {
   background: var(--panel);
 }
 
-@media (max-width: 980px) {
-  .layout {
+@media (max-width: 1080px) {
+  .app-grid {
     grid-template-columns: 1fr;
   }
 
-  .basket-panel {
+  .side-panel {
     position: static;
+  }
+
+  .folder-launch {
+    min-height: 360px;
   }
 }
 
-@media (max-width: 620px) {
-  .app-header,
-  .section-head,
-  .basket-row {
+@media (max-width: 640px) {
+  .topbar,
+  .viewer-head,
+  .card-title-row,
+  .item-row {
     align-items: stretch;
     flex-direction: column;
   }
 
-  .trip-total {
+  .net-pill {
     width: 100%;
   }
 
-  .layout {
+  .app-grid {
     padding: 14px;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
   }
 }
