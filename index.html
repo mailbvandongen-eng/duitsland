@@ -3,119 +3,87 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GrensDeal</title>
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <title>GrensDeal Kleve</title>
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body>
     <div class="app-shell">
-      <aside class="sidebar" aria-label="Navigatie">
+      <header class="app-header">
         <div class="brand">
           <div class="brand-mark">GD</div>
           <div>
-            <p>GrensDeal</p>
-            <span>Duitse deal radar</span>
+            <p>GrensDeal Kleve</p>
+            <span>Kaufland + TrinkGut folderplanner</span>
           </div>
         </div>
+        <div class="trip-total">
+          <span>Ritwaarde</span>
+          <strong id="netValue">€0,00</strong>
+        </div>
+      </header>
 
-        <nav class="nav-list" aria-label="Hoofdmenu">
-          <button class="nav-item active" type="button" data-view="dashboard">Overzicht</button>
-          <button class="nav-item" type="button" data-view="watchlist">Watchlist</button>
-          <button class="nav-item" type="button" data-view="route">Ritwaarde</button>
-        </nav>
-
-        <p class="sidebar-note">Start met zoeken. Voeg pas daarna deals toe aan je ritlijst of watchlist.</p>
-      </aside>
-
-      <main>
-        <header class="topbar">
-          <div>
-            <p class="eyebrow" id="pageKicker">Overzicht</p>
-            <h1 id="pageTitle">Zoek Duitse aanbiedingen</h1>
-            <p class="page-subtitle" id="pageSubtitle">Geen aannames vooraf. Zoek een product, vergelijk de deals en bouw zelf je ritlijst.</p>
-          </div>
-          <div class="search-wrap">
-            <label class="sr-only" for="searchInput">Zoek aanbieding</label>
-            <input id="searchInput" type="search" placeholder="Zoek bier, cola, red bull..." />
-          </div>
-        </header>
-
-        <section class="metric-row" aria-label="Samenvatting">
-          <article class="metric">
-            <span>Netto voordeel</span>
-            <strong id="netSavings">-</strong>
-          </article>
-          <article class="metric">
-            <span>Geselecteerde deals</span>
-            <strong id="bestStore">-</strong>
-          </article>
-          <article class="metric">
-            <span>Watchlist hits</span>
-            <strong id="watchHits">0</strong>
-          </article>
-        </section>
-
-        <section class="toolbar" aria-label="Filters">
-          <div class="segmented" id="categoryFilters"></div>
-          <div class="segmented compact" id="storeFilters"></div>
-        </section>
-
-        <section class="view active" id="dashboardView" aria-label="Aanbiedingen">
-          <div class="section-heading">
-            <h2>Beschikbare deals</h2>
-            <span id="dealCount">0 gevonden</span>
-          </div>
-          <div class="deal-grid" id="dealGrid"></div>
-        </section>
-
-        <section class="view" id="watchlistView" aria-label="Watchlist">
-          <div class="section-heading">
-            <h2>Jouw watchlist</h2>
-            <span>Alleen producten die jij toevoegt</span>
-          </div>
-          <div class="watchlist-layout">
-            <form class="watch-form" id="watchForm">
-              <label for="watchInput">Product of categorie</label>
-              <div>
-                <input id="watchInput" type="text" placeholder="Bijv. Bitburger, Coca-Cola, Red Bull" />
-                <button type="submit">Toevoegen</button>
-              </div>
-            </form>
-            <div class="watch-tags" id="watchTags"></div>
-          </div>
-          <div class="deal-grid" id="watchGrid"></div>
-        </section>
-
-        <section class="view" id="routeView" aria-label="Ritwaarde">
-          <div class="route-board">
+      <main class="layout">
+        <section class="folder-panel" aria-label="Folders">
+          <div class="section-head">
             <div>
-              <p class="eyebrow">Calculator</p>
-              <h2 id="routeTitle">Vul je ritgegevens in</h2>
-              <p id="routeCopy">Netto voordeel = besparing op je geselecteerde deals min brandstofkosten. Brandstofkosten = retourafstand × verbruik / 100 × literprijs.</p>
+              <p class="eyebrow">Kleve folders</p>
+              <h1>Blader en tik aan wat mee moet</h1>
             </div>
-            <div class="route-score">
-              <span>Netto</span>
-              <strong id="routeNet">-</strong>
-            </div>
+            <div class="store-switch" id="storeSwitch" aria-label="Winkel filter"></div>
           </div>
-          <form class="route-form" id="routeForm" aria-label="Ritgegevens">
-            <label>
-              <span>Retourafstand in km</span>
-              <input id="distanceInput" type="text" inputmode="decimal" placeholder="Bijv. 84" />
-            </label>
-            <label>
-              <span>Brandstofprijs per liter</span>
-              <input id="fuelPriceInput" type="text" inputmode="decimal" placeholder="Bijv. 1,89" />
-            </label>
-            <label>
-              <span>Verbruik L/100 km</span>
-              <input id="consumptionInput" type="text" inputmode="decimal" placeholder="Bijv. 6,5" />
-            </label>
-          </form>
-          <div class="trip-list" id="tripList"></div>
+
+          <div class="folder-links" id="folderLinks"></div>
+          <div class="folder-grid" id="folderGrid"></div>
         </section>
+
+        <aside class="basket-panel" aria-label="Selectie en ritwaarde">
+          <section class="basket-card">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Jouw selectie</p>
+                <h2>Meenemen</h2>
+              </div>
+              <button class="ghost-button" id="clearBasket" type="button">Leeg</button>
+            </div>
+            <div class="basket-list" id="basketList"></div>
+          </section>
+
+          <section class="basket-card">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Ritkosten</p>
+                <h2>Vaste waardes</h2>
+              </div>
+            </div>
+            <form class="trip-form" id="tripForm">
+              <label>
+                <span>Retourafstand</span>
+                <div class="input-unit">
+                  <input id="distanceInput" type="text" inputmode="decimal" value="320" />
+                  <b>km</b>
+                </div>
+              </label>
+              <label>
+                <span>Brandstofprijs</span>
+                <div class="input-unit">
+                  <input id="fuelPriceInput" type="text" inputmode="decimal" value="1,89" />
+                  <b>€/L</b>
+                </div>
+              </label>
+              <label>
+                <span>Verbruik</span>
+                <div class="input-unit">
+                  <input id="consumptionInput" type="text" inputmode="decimal" value="6,5" />
+                  <b>L/100</b>
+                </div>
+              </label>
+            </form>
+            <div class="math-box" id="mathBox"></div>
+          </section>
+        </aside>
       </main>
     </div>
 
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=3"></script>
   </body>
 </html>
